@@ -1,0 +1,124 @@
+Design a system for the Torrent Power electricity bill with the following functionalities:
+Add consumer details (like consumer no, name, address, Mobile no).
+Add the bill information like consumer no, month, year, and noOfUnitsUsed.
+Scan consumer no, month, and year from the user and generate & display bill with required details. Also, in the generated bill, display the last three months' amounts.
+
+This program is a Torrent Power Billing System that manages consumer details and electricity bills. It is designed using linked lists to handle dynamic data management, making it suitable for handling a variable number of consumers and their respective bills.
+
+Key Components
+
+1. Structures
+bill: Represents an individual bill with attributes:
+
+month: Month of the bill.
+year: Year of the bill.
+no_of_unit: Number of electricity units consumed.
+amount: Total amount of the bill (calculated as no_of_unit * rate_per_unit).
+next: Pointer to the next bill in the linked list.
+consumer: Represents a consumer with attributes:
+
+no_of_consumer: A unique ID for the consumer.
+name_of_consumer: Consumer's name.
+address_of_consumer: Consumer's address.
+phone_no_of_consumer: Consumer's phone number.
+bhead: Pointer to the head of the bills linked list for the consumer.
+next: Pointer to the next consumer in the linked list.
+
+2. Functions
+
+
+a. createNodeForConsumer
+Purpose: Creates a new consumer node.
+Parameters:
+consumerNo: Unique ID of the consumer.
+consumerName: Name of the consumer.
+consumerAddress: Address of the consumer.
+consumerPhoneNo: Phone number of the consumer.
+Returns: Pointer to the newly created consumer node.
+Logic:
+Dynamically allocates memory for a consumer node.
+Initializes all fields and sets next and bhead pointers to NULL.
+
+
+b. add_New_Consumers
+Purpose: Adds a new consumer to the linked list.
+Parameters:
+head: Reference to the head of the consumers' linked list.
+no_of_consumer, name_of_consumer, address_of_consumer, phone_no_of_consumer: Details of the new consumer.
+Logic:
+Calls createNodeForConsumer to create a consumer node.
+Inserts the new node at the beginning of the consumers' linked list.
+
+
+c. addBills_wrt_DiffConsumers
+Purpose: Adds a new bill for a specific consumer.
+Parameters:
+head: Pointer to the consumers' linked list.
+no_of_consumer: Consumer number to whom the bill belongs.
+month, year, no_of_unit, RPU: Details of the bill (month, year, units consumed, and rate per unit).
+Logic:
+Traverses the consumer list to find the matching no_of_consumer.
+Calculates the amount as no_of_unit * RPU.
+Creates a new bill node and adds it to the beginning of the bills' linked list for the consumer.
+
+
+d. Generate_Display_Bill
+Purpose: Displays the details of a specific bill for a consumer, along with the last 3 months' bills.
+Parameters:
+head: Pointer to the consumers' linked list.
+no_of_consumer: Consumer number for which the bill is displayed.
+month, year: Month and year of the bill to generate.
+Logic:
+Traverses the consumer list to find the matching no_of_consumer.
+Searches the bills linked list for the specified month and year.
+Displays the bill details if found; otherwise, shows an error message.
+Displays the last 3 months' bills, accounting for year transitions (e.g., December to January).
+
+
+e. displayConsumers
+Purpose: Displays all registered consumers.
+Parameters:
+head: Pointer to the consumers' linked list.
+Logic:
+Traverses the consumers' linked list and prints each consumer's details.
+3. Main Function
+Implements a menu-driven interface for the user to interact with the system. The options are:
+Add new consumer: Calls add_New_Consumers to register a new consumer.
+Add bill to consumer: Calls addBills_wrt_DiffConsumers to add a new bill for a specific consumer.
+Generate and Display bill: Calls Generate_Display_Bill to display a consumer's bill and their last 3 months' bills.
+Display all consumers: Calls displayConsumers to show the list of registered consumers.
+Exit: Terminates the program.
+Code Behavior
+Dynamic Memory Management:
+
+The program uses linked lists (consumer and bill structures) to dynamically manage data.
+Each consumer node has a pointer to their respective bills list.
+Input Handling:
+
+Accepts input for consumers' details, billing information, and bill generation criteria.
+Error Handling:
+
+Checks if a consumer or bill exists before performing operations.
+Displays appropriate error messages for invalid operations (e.g., adding a bill to a non-existent consumer).
+Data Display:
+
+Uses setw and setprecision from <iomanip> for formatted output.
+Sample Run
+Add New Consumer:
+
+Enter details such as consumer number, name, address, and phone number.
+Consumer is added to the list.
+Add Bill to Consumer:
+
+Enter consumer number, month, year, units, and rate per unit.
+Bill is added to the consumer's bill list.
+Generate and Display Bill:
+
+Enter consumer number, month, and year.
+Displays the bill for the specified month and year and last 3 months' bills.
+Display All Consumers:
+
+Shows the list of all registered consumers.
+Exit:
+
+Terminates the program.

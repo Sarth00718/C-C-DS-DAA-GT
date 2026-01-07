@@ -1,0 +1,230 @@
+================================================================================
+                    C++ CODE SOLUTIONS - DAA SUBMISSION
+================================================================================
+
+================================================================================
+PRACTICAL 1: ARRAY AND GREEDY PROBLEMS
+================================================================================
+
+--------------------------------------------------------------------------------
+P1.1: TWO SUM
+--------------------------------------------------------------------------------
+Problem: Given an array of integers and a target, return indices of two numbers 
+that add up to target.
+
+CODE:
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+int main()
+{
+    int n, target;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> nums(n);
+    cout << "Enter " << n << " elements:\n";
+    for (int i = 0; i < n; ++i)
+    {
+        cin >> nums[i];
+    }
+
+    cout << "Enter target sum: ";
+    cin >> target;
+
+    unordered_map<int, int> m;
+    for (int i = 0; i < n; ++i)
+    {
+        int comp = target - nums[i];
+        if (m.find(comp) != m.end())
+        {
+            cout << "Indices: " << m[comp] << " and " << i << endl;
+            return 0;
+        }
+        m[nums[i]] = i;
+    }
+
+    cout << "No two numbers found that add up to the target." << endl;
+    return 0;
+}
+```
+
+--------------------------------------------------------------------------------
+P1.2: BEST TIME TO BUY AND SELL STOCK
+--------------------------------------------------------------------------------
+Problem: Find maximum profit by buying and selling stock once.
+
+CODE:
+```cpp
+#include <iostream>
+#include <vector>
+#include <climits>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of days: ";
+    cin >> n;
+
+    vector<int> prices(n);
+    cout << "Enter stock prices for " << n << " days:\n";
+    for (int i = 0; i < n; ++i) {
+        cin >> prices[i];
+    }
+
+    int buy = INT_MAX;
+    int prof = 0;
+
+    for (int i = 0; i < n; ++i) {
+        if (buy > prices[i]) {
+            buy = prices[i];
+        } else if (prices[i] - buy > prof) {
+            prof = prices[i] - buy;
+        }
+    }
+
+    cout << "Maximum Profit: " << prof << endl;
+    return 0;
+}
+```
+
+--------------------------------------------------------------------------------
+P1.3: LONGEST CONSECUTIVE SEQUENCE
+--------------------------------------------------------------------------------
+Problem: Find length of longest consecutive elements sequence in O(n) time.
+
+CODE:
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_set>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> nums(n);
+    cout << "Enter " << n << " elements:\n";
+    for (int i = 0; i < n; ++i) {
+        cin >> nums[i];
+    }
+
+    unordered_set<int> s(nums.begin(), nums.end());
+    int longest = 0;
+
+    for (int num : s) {
+        if (s.find(num - 1) == s.end()) {
+            int current = num;
+            int streak = 1;
+
+            while (s.find(current + 1) != s.end()) {
+                current++;
+                streak++;
+            }
+
+            longest = max(longest, streak);
+        }
+    }
+
+    cout << "Length of longest consecutive sequence: " << longest << endl;
+    return 0;
+}
+```
+
+--------------------------------------------------------------------------------
+P1.4: MAXIMUM SUBARRAY (KADANE'S ALGORITHM)
+--------------------------------------------------------------------------------
+Problem: Find subarray with largest sum.
+
+CODE:
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> nums(n);
+    cout << "Enter " << n << " elements:\n";
+    for (int i = 0; i < n; ++i) {
+        cin >> nums[i];
+    }
+
+    int curr = nums[0];
+    int result = nums[0];
+
+    for (int i = 1; i < n; ++i) {
+        curr = max(curr + nums[i], nums[i]);
+        result = max(result, curr);
+    }
+
+    cout << "Maximum Subarray Sum: " << result << endl;
+    return 0;
+}
+```
+
+--------------------------------------------------------------------------------
+P1.5: CONTAINER WITH MOST WATER
+--------------------------------------------------------------------------------
+Problem: Find two lines that form container with most water.
+
+CODE:
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> height(n);
+    cout << "Enter " << n << " elements:\n";
+    for (int i = 0; i < n; ++i) {
+        cin >> height[i];
+    }
+
+    int i = 0;
+    int j = n - 1;
+    int curr = 0;
+    int result = 0;
+
+    while (i < j) {
+        curr = (j - i) * min(height[i], height[j]);
+        result = max(result, curr);
+
+        if (height[i] <= height[j]) {
+            i++;
+        } else {
+            j--;
+        }
+    }
+
+    cout << "Maximum Water Container Area: " << result << endl;
+    return 0;
+}
+```
+
+================================================================================
+PRACTICAL 2: SORTING ALGORITHMS
+================================================================================
+
+--------------------------------------------------------------------------------
+P2.1: SORTING ALGORITHMS COMPARISON (Selection, Insertion, Bubble Sort)
+--------------------------------------------------------------------------------
+Problem: Implement and compare iterative and recursive versions of basic sorting
+algorithms with performance analysis.
+
+CODE:
+```cpp

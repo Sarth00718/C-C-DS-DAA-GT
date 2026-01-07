@@ -1,0 +1,933 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head id="Head1"><link rel="icon" type="image/png" href="image/favicon.ico" /><title>
+	Mukhyamantri Yuva Swavalamban Yojana
+</title><meta http-equiv="Expires" content="0" /><meta http-equiv="Cache-Control" content="no-cache" /><meta http-equiv="Pragma" content="no-cache" />
+    <noscript>
+        <div style="font-size: 25px; top: 0px; left: 0px; color: White; width: 100%; height: 100%;
+            position: absolute; background-color: #000000; opacity: 0.7; vertical-align: middle;
+            padding-top: 300px; text-align: center; z-index: 1005;">
+            Javascript is disabled.<br />
+            Please Enable browser javascript first and then hit F5.
+        </div>
+    </noscript>
+    <link href="styleres\resmysy.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript">
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        window.onload = function () {
+            if (document.cookie.indexOf("_instance=true") === -1) {
+                document.cookie = "_instance=true";
+                // Set the onunload function
+                window.onunload = function () {
+                    document.cookie = "_instance=true;expires=Thu, 01-Jan-1970 00:00:01 GMT";
+                };
+                // Load the application
+            }
+            else {
+                alert(" Security Alerts.You Are Opening Multiple Window. This window will now close.Still facing problem then try clearing your browser history.");
+                var win = window.open("about:blank", "_self"); win.close();
+                // Notify the user
+            }
+        };
+</script>
+    
+    <style type="text/css">
+        .defInput
+        {
+        }
+        .style1
+        {
+            width: 706px;
+        }
+        u
+        {
+            text-decoration: underline;
+        }
+        .style18
+        {
+            height: 27px;
+        }
+        .style24
+        {
+            width: 35px;
+        }
+        .style25
+        {
+            width: 62px;
+        }
+        .style26
+        {
+            height: 34px;
+        }
+        .style31
+        {
+            width: 60%;
+            height: 29px;
+            margin-left: 80px;
+        }
+        .style33
+        {
+            width: 10%;
+        }
+        .style34
+        {
+            height: 36px;
+        }
+    </style>
+    <link href="Styles/Manualy_site/cms.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript">
+
+
+        function GetAlert2(event) {
+
+            if (typeof (event) == "undefined") {
+                cal();
+            } else {
+                if (event.keyCode == 13) {
+                    cal();
+                }
+            }
+
+        }
+        function cal() {
+            if (document.getElementById('Txt_FIncome').value == '') {
+                var fincome = 0;
+
+            }
+            else {
+                var fincome = parseInt(document.getElementById('Txt_FIncome').value);
+
+
+            }
+            if (document.getElementById('Txt_MIncome').value == '') {
+                var mincome = 0;
+            }
+            else {
+                var mincome = parseInt(document.getElementById('Txt_MIncome').value);
+
+            }
+            if (document.getElementById('Txt_OIncome').value == '') {
+                var oincome = 0;
+            }
+            else {
+                var oincome = parseInt(document.getElementById('Txt_OIncome').value);
+
+            }
+
+            var sum = fincome + mincome + oincome;
+
+
+            document.getElementById('txt_income').value = sum;
+            document.getElementById('t_income').value = sum;
+       
+        if (sum > 250000) 
+        {
+
+            document.getElementById('rw_it').style.visibility = 'hidden';
+        }
+        else 
+        {
+            document.getElementById('rw_it').style.visibility = "visible"
+
+
+        }
+        }
+
+
+
+        function GetAlert() {
+            if (document.getElementById('MainContent_txt_tut_fees').value == '') {
+                document.getElementById('MainContent_txt_tut_fees').value = 0;
+                var T = 0;
+
+            }
+            else {
+                var T = parseInt(document.getElementById('MainContent_txt_tut_fees').value)
+
+
+            }
+            //var T = parseInt(document.getElementById('MainContent_txt_tut_fees').value)
+            if (document.getElementById('MainContent_txt_oth_fees').value == '') {
+                var O = 0;
+                document.getElementById('MainContent_txt_oth_fees').value = 0;
+
+            }
+            else {
+                var O = parseInt(document.getElementById('MainContent_txt_oth_fees').value)
+
+
+            }
+
+            var sum = T + O;
+
+            //  alert(sum);
+            document.getElementById('MainContent_txt_Tot_fees').value = sum;
+            document.getElementById('MainContent_hdn_tot').value = sum;
+            var yr = parseInt(document.getElementById('MainContent_lbl_ren_yr').value)
+            
+            
+            // var total = yr * sum
+
+
+            //            if (total > 750000) {
+
+            //                document.getElementById('rbl_amount_2').checked = true;
+            //                document.getElementById('tbl_4lac').style.display = 'none';
+            //                document.getElementById('tbl_7lac').style.display = 'inline-table';
+
+            //            }
+
+            //            else if (total <= 400000) {
+            //                document.getElementById('rbl_amount_0').checked = true;
+            //                document.getElementById('tbl_4lac').style.display = 'none';
+            //                document.getElementById('tbl_7lac').style.display = 'none';
+            //            }
+            //            else if (total > 400000 || total <= 750000) {
+
+            //                document.getElementById('rbl_amount_1').checked = true;
+            //                document.getElementById('tbl_4lac').style.display = 'inline-table';
+            //                document.getElementById('tbl_7lac').style.display = 'none';
+            //            }
+
+
+        }
+
+        function isCharKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode;
+            if (((charCode > 64 && charCode < 91) || (charCode > 96 && charCode < 123)) || charCode == 32)
+
+                return true;
+
+            return false;
+        }
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode;
+            if (charCode != 46 && charCode > 31
+            && (charCode < 48 || charCode > 57))
+                return false;
+
+            return true;
+        }
+        function isNumberKey2() {
+            char = 'abcdefghijklmnopqrstuvwxyz'.charAt(code);
+        }
+        function Confirm() {
+            // var confirm_value = document.createElement("INPUT");
+            //  confirm_value.type = "hidden";
+            // confirm_value.name = "confirm_value";
+            if (confirm("Your Admission Details Will Be Locked and You Can't Update it, Are You Sure?")) {
+                // confirm_value.value = "Yes";
+                document.getElementById('hdn_txt').value = "Yes";
+            } else {
+                // confirm_value.value = "No";
+                document.getElementById('hdn_txt').value = "No";
+            }
+            //document.forms[0].appendChild(confirm_value);
+        }
+
+
+        function noCopyMouse(e) {
+            var isRight = (e.button) ? (e.button == 2) : (e.which == 3);
+
+
+            if (isRight) {
+                alert('Copy/Paste is not allowed kindly type.');
+                return false;
+            }
+            return true;
+        }
+
+
+        function noCopyKey(e) {
+            var forbiddenKeys = new Array('c', 'x', 'v');
+            var keyCode = (e.keyCode) ? e.keyCode : e.which;
+            var isCtrl;
+
+
+            if (window.event)
+                isCtrl = e.ctrlKey
+            else
+                isCtrl = (window.Event) ? ((e.modifiers & Event.CTRL_MASK) == Event.CTRL_MASK) : false;
+
+
+            if (isCtrl) {
+                for (i = 0; i < forbiddenKeys.length; i++) {
+                    if (forbiddenKeys[i] == String.fromCharCode(keyCode).toLowerCase()) {
+                        alert('Copy/Paste is not allowed kindly type.');
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+    </script>
+</head>
+<body>
+    <form method="post" action="./frm_stu_ren.aspx" id="Form1" autocomplete="off">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['Form1'];
+if (!theForm) {
+    theForm = document.Form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=iYhnPDJ4Mi3agld0HkBem3yFYxKzrFoKflj7aXt22U_omkB-oKVfAcUBbjQeiGibDrDK6b5MxtL0d67JWgbzoTr-IlHgkUYElVmU9LdnQPM1&amp;t=638563469773552689" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=H08_kb2zuG15NX9k5XH8iHX1qwoe6PDlijn0wOW-y19ifOyndAtxj7qjklo4_Y4ez9SrI64nbD0QkvlZWK6epE3FjYtcUWRsRomoIXqG8Te94xK3Uvc8HDkOQp6j3ZQg1wyJLR5OUyZSojlkvpU95w2&amp;t=f2cd5c5" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=sdhypkuVTe-IjcfELZC553c9m2n4HPNlQQmzw358j-lgpfnmQGSf1bxsCuqFfE5ftauOZ_OEsmSmCPxMrZate-aVp-EPq6tfZXpe1tubNSVxQ2sRzwaIFXFEwXGcMjU-aVDMzH9i3fRvWDosZ7bvHg2&amp;t=f2cd5c5" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="8235F2B4" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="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" />
+</div>
+    <div class="header">
+        <img class="img" src="Images/Emblem.png" class="img" />
+        <h1>
+            Mukhyamantri Yuva Swavalamban Yojana</h1>
+        <h2>
+            Education Department, Gujarat State.</h2>
+    </div>
+    <div id="myTopnav" class="topnav">
+        <a href="Frm_home_renew.aspx" id="n1">Home</a>
+        <a href="frm_stu_Ren.aspx" id="n2">Renewal Application</a>
+        <a href="Frm_Renewal_Scan_document.aspx" id="n3">Scan Document</a>
+        <a href="Frm_Lock_application_ren.aspx" id="n4">Lock Application</a>
+        <a href="Frm_print_renew.aspx" id="n5">Print Application</a>
+  
+        <a href="frm_stu_notice.aspx" id="n7">Logout</a>
+
+              <a href="Frm_unlock_bystu_ren.aspx" id="n6">Unlock Application</a>
+        
+      
+
+        
+        <a href="javascript:void(0);" class="icon" onclick="myFunction()">&#9776;</a>
+   
+    </div>
+    <div style="height:100%;" class="simtext">
+        
+    <div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$MainContent$ScriptManager1', 'Form1', ['tctl00$MainContent$EmployeeInfoUpdatePanel','MainContent_EmployeeInfoUpdatePanel'], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+        <div id="MainContent_EmployeeInfoUpdatePanel">
+	
+                <fieldset style="width: 90%">
+                    <legend>-: Admission Details:- </legend>
+
+                           <table>
+                    <tr>
+                        <td>
+                            <span id="MainContent_Lbl_spec_remarks" font="bold" style="color:Red;"></span>
+                        </td>
+                    </tr>
+                </table>
+
+                    <table id="MainContent_studetal" width="100%" cellspacing="7" cellpadding="2">
+		<tr>
+			<td colspan="2">
+                                <table align="right" style="height: 13px; width: 100%;">
+                                    <tr>
+                                        <td colspan="3" style="margin-left: 40px" class="style26">
+                                            <span id="MainContent_lbl_ren_yr" style="color:Red;font-weight:bold;">2024 (1st Renewal )</span><br />
+                                            
+                                        </td>
+                                        
+                                    </tr>
+                                    <tr>
+                                        <td align="right" class="style1">
+                                           
+                                        </td>
+                                        <td align="right">
+                                           
+                                        </td>
+                                        <td align="right">
+                                            <span id="MainContent_lbl_lock_status" style="display:inline-block;color:#000099;width:200px;font-weight: 700">Your Application is in Fresh Mode</span>
+                                                 <img id="MainContent_img_unlock" src="image/unlock.png" style="height:16px;width:21px;" />
+                                                 
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Name:
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_name" style="font-weight:bold;">NAROLA SARTH DHARMESHBHAI</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                HSC/SSC/Diploma passing year:
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_hscyr" style="font-weight:bold;">2023</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Name Of the University&nbsp;
+                            </td>
+			<td class="td-data">
+                                
+                                <span id="MainContent_lbl_uni" style="font-weight:bold;">NIRAMA UNIVERSITY (NU)</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Name of the Programme
+                            </td>
+			<td class="td-data">
+                                
+                                <span id="MainContent_lbl_programe" style="font-weight:bold;">ENGINEERING</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Name of the Institute
+                            </td>
+			<td class="td-data">
+                                
+                                <span id="MainContent_lbl_inst" style="font-weight:bold;">INSTITUTE OF TECHNOLOGY, NIRMA UNIVERSITY, AHMEDABAD</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Name of the Branch
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_course" style="font-weight:bold;">COMPUTER SCIENCE & ENGINEERING</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Type of Institute
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_Type_inst" style="font-weight:bold;">Self Financed</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Yearly Tution Fees (Rs.)
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_pre_fees" style="font-weight:bold;">191700</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Total sahay received in previous year(in Rs.)
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_pre_eli_amt" style="font-weight:bold;">67000</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Tuition fees sahay (in Rs.)
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_tut_fee_sahay" style="font-weight:bold;">50000</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Book-equipment sahay (in Rs.)
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_book_equip_sahay" style="font-weight:bold;">5000</span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Hostel-food sahay (in Rs.)
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_lbl_hostel_sahay" style="font-weight:bold;">12000</span>
+                            </td>
+		</tr>
+		<tr>
+			<td class="auto-style1">
+                                                <span id="MainContent_Label11">Occupation of Father/Guardian</span><span
+                                                    class="mandotry">*</span>
+                                            </td>
+			<td>
+                                                <input name="ctl00$MainContent$occ_f" type="text" value="TEXTILE" maxlength="200" id="MainContent_occ_f" autocomplete="off" onkeypress="return isCharKey(event)" style="width:40%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td>
+                                                <span id="MainContent_Label4">Father/Guardian's Annual Income (Rs.)</span>
+                                                <span class="mandotry">*</span>
+                                            </td>
+			<td align="left">
+                                                <input name="ctl00$MainContent$Txt_FIncome" type="text" maxlength="6" id="Txt_FIncome" onblur="GetAlert2()" onkeypress="return isNumberKey(event);" onkeydown="return GetAlert2(event);" style="width:40%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td class="auto-style1">
+                                                <span id="MainContent_Label10">Occupation of Mother</span>
+                                                <span class="mandotry">*</span>
+                                            </td>
+			<td class="td-data">
+                                                <input name="ctl00$MainContent$occ_m" type="text" value="HOUSEWIFE" id="MainContent_occ_m" autocomplete="off" onkeypress="return isCharKey(event)" style="width:40%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td class="style34">
+                                                <span id="MainContent_Label5">Mother's Annual Income (Rs.)</span>
+                                                <span class="mandotry">*</span>
+                                            </td>
+			<td align="left" class="style34">
+                                                <input name="ctl00$MainContent$Txt_MIncome" type="text" maxlength="6" id="Txt_MIncome" onblur="GetAlert2()" onkeypress="return isNumberKey(event)" onkeydown="return GetAlert2(event);" style="width:40%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td class="style34">
+                                                <span id="MainContent_Label7">Other Annual Income (if any) (Rs.)</span>
+                                                <span class="mandotry">*</span>
+                                            </td>
+			<td class="style34">
+                                                <input name="ctl00$MainContent$Txt_OIncome" type="text" maxlength="6" id="Txt_OIncome" onblur="GetAlert2()" onkeypress="return isNumberKey(event)" onkeydown="return GetAlert2(event);" style="width:40%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td>
+                                                <span id="MainContent_Label8">Family's Total Annual Income (Rs.)</span>
+                                                <span class="mandotry">*</span>
+                                            </td>
+			<td align="left" style="font-size: x-small">
+                                                <input name="ctl00$MainContent$txt_income" type="text" value="0" maxlength="6" id="txt_income" disabled="disabled" class="aspNetDisabled" onblur="GetAlert2()" onkeypress="return isNumberKey(event)" style="width:40%;" />
+                                                <input type="hidden" name="ctl00$MainContent$t_income" id="t_income" />
+                                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Enrollment number <span class="mandotry">*</span>
+                            </td>
+			<td class="td-data">
+                                <input name="ctl00$MainContent$Txt_en_no" type="text" maxlength="20" id="MainContent_Txt_en_no" style="width:40%;" />
+                            </td>
+		</tr>
+		<tr>
+			<td colspan="2">
+        
+                                                                                        <span id="MainContent_Label15" style="color:Red;">હું જાણું છું કે હું ખોટો બેન્ક એકાઉન્ટ નંબર કે IFS કોડ લખીશ તો સહાયની રકમ મારા બદલે અન્ય વ્યક્તિને થઇ શકે છે, જે અંગેની જવાબદારી મારી રહેશે એ અંગે હું હક્ક દાવો કરી શકીશ નહિ</span>
+                                            </td>
+		</tr>
+		<tr>
+			<td>
+                               Bank State<span class="mandotry">*</span>
+                            </td>
+			<td class="td-data">
+                                <select name="ctl00$MainContent$DDLState" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$DDLState\&#39;,\&#39;\&#39;)&#39;, 0)" id="MainContent_DDLState">
+				<option value="35">ANDAMAN &amp; NICOBAR ISLANDS</option>
+				<option value="28">ANDHRA PRADESH</option>
+				<option value="12">ARUNACHAL PRADESH</option>
+				<option value="18">ASSAM</option>
+				<option value="10">BIHAR</option>
+				<option value="4">CHANDIGARH</option>
+				<option value="22">CHHATTISGARH</option>
+				<option value="26">DADRA &amp; NAGAR HAVELI</option>
+				<option value="25">DAMAN &amp; DIU</option>
+				<option value="7">DELHI</option>
+				<option value="30">GOA</option>
+				<option selected="selected" value="24">GUJARAT</option>
+				<option value="6">HARYANA</option>
+				<option value="2">HIMACHAL PRADESH</option>
+				<option value="1">JAMMU &amp; KASHMIR</option>
+				<option value="20">JHARKHAND</option>
+				<option value="29">KARNATAKA</option>
+				<option value="32">KERALA</option>
+				<option value="31">LAKSHADWEEP</option>
+				<option value="23">MADHYA PRADESH</option>
+				<option value="27">MAHARASHTRA</option>
+				<option value="14">MANIPUR</option>
+				<option value="17">MEGHALAYA</option>
+				<option value="15">MIZORAM</option>
+				<option value="13">NAGALAND</option>
+				<option value="21">ORISSA</option>
+				<option value="34">PONDICHERRY</option>
+				<option value="3">PUNJAB</option>
+				<option value="8">RAJASTHAN</option>
+				<option value="11">SIKKIM</option>
+				<option value="33">TAMIL NADU</option>
+				<option value="16">TRIPURA</option>
+				<option value="9">UTTAR PRADESH</option>
+				<option value="5">UTTARANCHAL</option>
+				<option value="19">WEST BENGAL</option>
+
+			</select>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                <span id="MainContent_Label6">Bank District</span>
+                                <span class="mandotry">*</span>
+                            </td>
+			<td class="td-data">
+                                <select name="ctl00$MainContent$DDLDistrict" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$DDLDistrict\&#39;,\&#39;\&#39;)&#39;, 0)" id="MainContent_DDLDistrict">
+				<option selected="selected" value="0">--Select District--</option>
+				<option value="AHMADABAD">AHMADABAD</option>
+				<option value="AMRELI">AMRELI</option>
+				<option value="ANAND">ANAND</option>
+				<option value="Arvalli">Arvalli</option>
+				<option value="BANAS KANTHA">BANAS KANTHA</option>
+				<option value="BHARUCH">BHARUCH</option>
+				<option value="BHAVNAGAR">BHAVNAGAR</option>
+				<option value="Botad">Botad</option>
+				<option value="Chhotaudepur">Chhotaudepur</option>
+				<option value="DAHOD">DAHOD</option>
+				<option value="DANGS">DANGS</option>
+				<option value="Devbhumi Dwarka">Devbhumi Dwarka</option>
+				<option value="GANDHINAGAR">GANDHINAGAR</option>
+				<option value="Gir Somnath">Gir Somnath</option>
+				<option value="JAMNAGAR">JAMNAGAR</option>
+				<option value="JUNAGADH">JUNAGADH</option>
+				<option value="KACHCHH">KACHCHH</option>
+				<option value="KHEDA">KHEDA</option>
+				<option value="MAHESANA">MAHESANA</option>
+				<option value="Mahisagar">Mahisagar</option>
+				<option value="Morbi">Morbi</option>
+				<option value="NARMADA">NARMADA</option>
+				<option value="NAVSARI">NAVSARI</option>
+				<option value="PANCH MAHALS">PANCH MAHALS</option>
+				<option value="PATAN">PATAN</option>
+				<option value="PORBANDAR">PORBANDAR</option>
+				<option value="RAJKOT">RAJKOT</option>
+				<option value="SABAR KANTHA">SABAR KANTHA</option>
+				<option value="SURAT">SURAT</option>
+				<option value="SURENDRANAGAR">SURENDRANAGAR</option>
+				<option value="Tapi">Tapi</option>
+				<option value="VADODARA">VADODARA</option>
+				<option value="VALSAD">VALSAD</option>
+
+			</select>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                        <span id="MainContent_Label17">Bank name</span>
+                                        <span class="mandotry">*</span>
+                                    </td>
+			<td>
+                                        
+                                        <input name="ctl00$MainContent$Txt_bank" type="text" id="MainContent_Txt_bank" style="width:50%;" />
+                                    </td>
+		</tr>
+		<tr>
+			<td>
+                                        <span id="MainContent_Label18">Branch name</span>
+                                        <span class="mandotry">*</span>
+                                    </td>
+			<td>
+                                        
+                                        <input name="ctl00$MainContent$txt_branch" type="text" id="MainContent_txt_branch" style="width:50%;" />
+                                    </td>
+		</tr>
+		<tr id="MainContent_ifsc">
+			<td>Bank IFS Code<span class="mandotry">*</span>
+                                    </td>
+			<td>
+                                        
+                                         <input name="ctl00$MainContent$txt_ifsc" type="password" maxlength="11" id="MainContent_txt_ifsc" ShortcutsEnabled="false" onmousedown="return noCopyMouse(event);" onkeydown="return noCopyKey(event);" style="width:50%;" /> 
+                                    </td>
+		</tr>
+		<tr id="MainContent_Tr1">
+			<td id="MainContent_Td1">
+                                             Confirm Bank IFS Code<span class="mandotry">*</span>
+                                            </td>
+			<td id="MainContent_Td2" class="style17">
+                                                
+                                                <input name="ctl00$MainContent$txt_ifsc_conf" type="text" maxlength="11" id="MainContent_txt_ifsc_conf" autocomplete="off" ShortcutsEnabled="false" onmousedown="return noCopyMouse(event);" onkeydown="return noCopyKey(event);" style="width:50%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td>
+                                        <span id="MainContent_Label20">Saving Account No.</span>
+                                        <span class="mandotry">*</span>
+                                    </td>
+			<td>
+                                        <input name="ctl00$MainContent$TxtBankAC" type="password" maxlength="20" id="MainContent_TxtBankAC" onkeypress="return isNumberKey(event)" ShortcutsEnabled="false" onmousedown="return noCopyMouse(event);" onkeydown="return noCopyKey(event);" style="width:50%;" />
+                                        &nbsp;
+                                    </td>
+		</tr>
+		<tr>
+			<td>
+                                                <span id="MainContent_Label9">Confirm Saving Account No.</span>
+                                                <span class="mandotry">*</span>
+                                            </td>
+			<td class="style17">
+                                                <input name="ctl00$MainContent$TxtBankAC_conf" type="text" maxlength="20" id="MainContent_TxtBankAC_conf" autocomplete="off" onkeypress="return isNumberKey(event)" ShortcutsEnabled="false" onmousedown="return noCopyMouse(event);" onkeydown="return noCopyKey(event);" style="width:50%;" />
+                                           
+                                            </td>
+		</tr>
+		<tr>
+			<td class="auto-style1">
+                                                <span id="MainContent_lbl_PANM">PAN Number of Mother</span>
+                                                </td>
+			<td align="left">
+                                                <input name="ctl00$MainContent$txt_PANM" type="text" value="AJHPN4840P" maxlength="10" id="MainContent_txt_PANM" style="width:40%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td class="auto-style1">
+                                                <span id="MainContent_lbl_PANF">PAN Number of Father</span>
+                                                </td>
+			<td align="left">
+                                                <input name="ctl00$MainContent$txt_PANF" type="text" value="ADVPN8668H" maxlength="10" id="MainContent_txt_PANF" style="width:40%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td class="auto-style2">
+                                                <span id="MainContent_lbl_rationNo">RationCard-No</span>
+                                                *</td>
+			<td>
+                                                <input name="ctl00$MainContent$txtRation" type="text" value="0" id="MainContent_txtRation" autocomplete="off" onkeypress="return isNumberKey(event)" style="width:60%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td class="auto-style2">
+                                                <span id="MainContent_lbl_rationmemberid">RationCard-MemberID</span>
+                                                *</td>
+			<td>
+                                                <input name="ctl00$MainContent$txt_rationmember" type="text" id="MainContent_txt_rationmember" autocomplete="off" onkeypress="return isNumberKey(event)" style="width:60%;" />
+                                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Exam System <span class="mandotry">*</span>
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_rbl_sys" style="display:inline-block;height:20px;width:250px;"><input id="MainContent_rbl_sys_0" type="radio" name="ctl00$MainContent$rbl_sys" value="1" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rbl_sys$0\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rbl_sys_0">Yearly </label><input id="MainContent_rbl_sys_1" type="radio" name="ctl00$MainContent$rbl_sys" value="0" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rbl_sys$1\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rbl_sys_1">Semester</label></span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Result System <span class="mandotry">*</span>
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_rbl_result" style="display:inline-block;height:20px;width:250px;"><input id="MainContent_rbl_result_0" type="radio" name="ctl00$MainContent$rbl_result" value="1" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rbl_result$0\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rbl_result_0">Mark </label><input id="MainContent_rbl_result_1" type="radio" name="ctl00$MainContent$rbl_result" value="0" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rbl_result$1\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rbl_result_1">Grade</label></span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                            </td>
+			<td>
+                                &nbsp;
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Is your attendance more than 75%?<span class="mandotry">*</span>
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_rdl_attendance" style="display:inline-block;height:20px;width:250px;"><input id="MainContent_rdl_attendance_0" type="radio" name="ctl00$MainContent$rdl_attendance" value="Y" /><label for="MainContent_rdl_attendance_0">Yes</label><input id="MainContent_rdl_attendance_1" type="radio" name="ctl00$MainContent$rdl_attendance" value="N" /><label for="MainContent_rdl_attendance_1">No</label></span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Has any disciplinary action been taken by institute against you? <span class="mandotry">
+                                    *</span>
+                            </td>
+			<td class="td-data">
+                                <span id="MainContent_rdl_discipline" style="display:inline-block;height:20px;width:250px;"><input id="MainContent_rdl_discipline_0" type="radio" name="ctl00$MainContent$rdl_discipline" value="Y" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rdl_discipline$0\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rdl_discipline_0">Yes</label><input id="MainContent_rdl_discipline_1" type="radio" name="ctl00$MainContent$rdl_discipline" value="N" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rdl_discipline$1\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rdl_discipline_1">No</label></span>
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Yearly Tution Fees (Rs.)<span class="mandotry">*</span>
+                            </td>
+			<td class="td-data">
+                                <input name="ctl00$MainContent$txt_tut_fees" type="text" value="167000" id="MainContent_txt_tut_fees" onblur="GetAlert()" onkeypress="return isNumberKey(event)" />
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Yearly Other Fees (Rs.) <span class="mandotry">*</span>
+                            </td>
+			<td class="style31">
+                                <input name="ctl00$MainContent$txt_oth_fees" type="text" value="24700" id="MainContent_txt_oth_fees" onblur="GetAlert()" onkeypress="return isNumberKey(event)" />
+                            </td>
+		</tr>
+		<tr>
+			<td>
+                                Yearly Total Fees (Rs.)
+                            </td>
+			<td class="td-data">
+                                <input name="ctl00$MainContent$txt_Tot_fees" type="text" value="191700" id="MainContent_txt_Tot_fees" disabled="disabled" class="aspNetDisabled" onkeypress="return isNumberKey(event)" />
+                                <input type="hidden" name="ctl00$MainContent$hdn_tot" id="MainContent_hdn_tot" />
+                            </td>
+		</tr>
+		<tr id="MainContent_Tr2">
+			<td>
+                                            Do you have Result mark sheet?<span class="mandotry">*</span>
+
+                                        </td>
+			<td>
+                                            <table id="MainContent_rd_resultmarksheet" style="height: 26px">
+				<tr>
+					<td><input id="MainContent_rd_resultmarksheet_0" type="radio" name="ctl00$MainContent$rd_resultmarksheet" value="Y" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rd_resultmarksheet$0\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rd_resultmarksheet_0">Yes</label></td><td><input id="MainContent_rd_resultmarksheet_1" type="radio" name="ctl00$MainContent$rd_resultmarksheet" value="N" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rd_resultmarksheet$1\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rd_resultmarksheet_1">No</label></td>
+				</tr>
+			</table>
+                                        </td>
+		</tr>
+	</table>
+	
+                </fieldset>
+                <fieldset style="width: 90%">
+                    <legend>-: Hostel Details:- </legend>
+                    <table width="100%">
+                        
+                        
+                        <tr>
+                            <td >
+                                Are you staying in Hostel located at other than present residential taluka? :
+                            </td>
+                            <td class="td-data">
+                                <table id="MainContent_rbl_hostel">
+		<tr>
+			<td><input id="MainContent_rbl_hostel_0" type="radio" name="ctl00$MainContent$rbl_hostel" value="Y" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rbl_hostel$0\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rbl_hostel_0">Yes </label></td><td><input id="MainContent_rbl_hostel_1" type="radio" name="ctl00$MainContent$rbl_hostel" value="N" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$MainContent$rbl_hostel$1\&#39;,\&#39;\&#39;)&#39;, 0)" /><label for="MainContent_rbl_hostel_1">No</label></td>
+		</tr>
+	</table>
+                            </td>
+                        </tr>
+                        
+                    </table>
+                </fieldset>
+                <table width="100%">
+                    <tr>
+                        <td align="center" colspan="2">
+                            <table align="center">
+                                <tr>
+                                    <td align="center" colspan="2">
+                                        <input type="submit" name="ctl00$MainContent$btn_save" value="Save" id="MainContent_btn_save" style="color:White;background-color:#561420;border-color:#561420;font-weight:bold;" />
+                                        &nbsp;<input type="submit" name="ctl00$MainContent$btn_cancel" value="Cancel" id="MainContent_btn_cancel" style="color:White;background-color:#561420;border-color:#561420;font-weight:bold;" />
+                                    </td>
+                                </tr>
+                            </table>
+                            &nbsp;
+                        </td>
+                    </tr>
+                </table>
+         
+            
+</div>
+    </div>
+     <script type="text/javascript">
+         function cal() {
+             if (document.getElementById('Txt_FIncome').value == '') {
+                 var fincome = 0;
+
+             }
+             else {
+                 var fincome = parseInt(document.getElementById('Txt_FIncome').value);
+
+
+             }
+             if (document.getElementById('Txt_MIncome').value == '') {
+                 var mincome = 0;
+             }
+             else {
+                 var mincome = parseInt(document.getElementById('Txt_MIncome').value);
+
+             }
+             if (document.getElementById('Txt_OIncome').value == '') {
+                 var oincome = 0;
+             }
+             else {
+                 var oincome = parseInt(document.getElementById('Txt_OIncome').value);
+
+             }
+
+             var sum = fincome + mincome + oincome;
+
+
+             document.getElementById('txt_income').value = sum;
+             document.getElementById('t_income').value = sum;
+
+             if (sum > 250000) {
+
+                 document.getElementById('rw_it').style.visibility = 'hidden';
+             }
+             else {
+                 document.getElementById('rw_it').style.visibility = "visible"
+
+
+             }
+         }
+  </script>
+
+        <input type="hidden" name="ctl00$HDN_student" id="HDN_student" />
+                <input type="hidden" name="ctl00$STUDENTID_" id="STUDENTID_" />
+    </div>
+    <div class="footer">
+        <table style="width: 100%;" border="0">
+            <tr>
+                <td>
+                                  <strong>MYSY helpline numbers: 079-26566000,7043333181  (10:30 AM to 01:00 PM & 02:00 PM to 06:00 PM) </strong>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 100%; text-align: center; color: #fff;">
+                        <a id="hl_contact" href="Frm_Stu_contact.aspx" style="color:White;">Contact Us</a>
+                        &nbsp;</td>
+            </tr>
+            <tr>
+                <td style="width: 100%; text-align: center; color: #fff;">
+                    Designed, Developed &amp; Hosted by : <a href="https://guj.nic.in/" target="_blank"
+                        style="color: #fff;">National Informatics Centre, Gujarat State Centre </a>-
+                    All Rights Reserved
+                    <a id="lnkPrvcy" href="javascript:__doPostBack(&#39;ctl00$lnkPrvcy&#39;,&#39;&#39;)" style="color: #fff;">Privacy Policy</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="clear">
+    </div>
+    </form>
+</html>
+
