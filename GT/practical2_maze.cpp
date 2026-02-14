@@ -114,7 +114,7 @@ int main() {
     }
     cout << endl;
 
-    cout << "Total cost: " << dist[end.first][end.second] << endl;
+    cout << "Total nodes: " << dist[end.first][end.second] << endl;
     cout << "Total edges: " << nodePath.size() - 1 << endl;
 
     return 0;

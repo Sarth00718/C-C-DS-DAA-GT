@@ -57,7 +57,7 @@ int main()
     cout << "\nAdjacency List:\n";
     for (int i = 0; i < V; i++)
     {
-        cout << i << " -> ";+-------------------------------
+        cout << i << " -> ";
         for (int x : adjList[i])
             cout << x << " ";
         cout << endl;
