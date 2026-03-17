@@ -73,7 +73,6 @@ int main(){
         cin >> deg[i];
     }
 
-    // Initialize adjacency matrix
     vector<vector<int>> adj(n, vector<int>(n,0));
 
     if(isGraphic(deg,adj)){
